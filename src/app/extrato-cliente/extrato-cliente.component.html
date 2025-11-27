@@ -1,0 +1,84 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">📄 Extrato de Conta</h2>
+
+  <div class="card shadow-sm mb-4 p-3">
+    <label for="contaSelect" class="form-label fw-semibold">Selecione a Conta:</label>
+    <select id="contaSelect" class="form-select" [(ngModel)]="selectedConta" (ngModelChange)="onContaChange()" aria-label="Selecione a conta">
+      <option *ngFor="let conta of contas" [ngValue]="conta">
+        {{ conta.numero }} - {{ conta.titular }} ({{ conta.banco }})
+      </option>
+    </select>
+  </div>
+
+  <div *ngIf="!selectedConta" class="text-center text-muted py-3">
+    Selecione uma conta para visualizar o extrato.
+  </div>
+
+  <div *ngIf="selectedConta" class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Extrato - {{ selectedConta.numero }} | {{ selectedConta.titular }}</h5>
+      <small>{{ selectedConta.banco }}</small>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Data</th>
+              <th>Descrição</th>
+              <th>Parcela</th>
+              <th>Valor</th>
+              <th>Saldo</th>
+              <th>Tipo</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of extratosFiltrados" [ngClass]="{
+                  'bg-success bg-opacity-10': item.situacao === Situacao.BAIXADO,
+                  'bg-warning bg-opacity-25': item.situacao === Situacao.ABERTO
+                }">
+              <td>{{ item.data ? (item.data | date:'dd/MM/yyyy') : '-' }}</td>
+              <td>{{ item.descricao || '-' }}</td>
+              <td>{{ item.parcela || '-' }}</td>
+              <td [ngClass]="{
+                    'text-success fw-semibold': item.tipo === TipoLancamento.CREDITO,
+                    'text-danger fw-semibold': item.tipo === TipoLancamento.DEBITO
+                  }">
+                {{ item.valor | currency:'BRL':'symbol':'1.2-2' }}
+              </td>
+              <td>{{ item.saldo | currency:'BRL':'symbol':'1.2-2' }}</td>
+              <td>{{ TipoLancamentoLabel[item.tipo] }}</td>
+              <td>{{ SituacaoLabel[item.situacao] }}</td>
+            </tr>
+
+            <tr *ngIf="extratosFiltrados.length === 0">
+              <td colspan="7" class="text-center text-muted py-3">
+                Nenhum lançamento para esta conta.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-3 px-3 pb-3 gap-3">
+      <div class="fw-bold text-center w-50 py-2 rounded" [ngStyle]="{
+            'background-color': saldoAtual >= 0 ? '#d4edda' : '#f8d7da',
+            'color': saldoAtual >= 0 ? '#155724' : '#721c24'
+          }">
+        Saldo Atual: {{ saldoAtual | currency:'BRL':'symbol':'1.2-2' }}
+      </div>
+
+      <div class="fw-bold text-center w-50 py-2 rounded" [ngStyle]="{
+            'background-color': limiteAtual >= 0 ? '#cce5ff' : '#fff3cd',
+            'color': limiteAtual >= 0 ? '#004085' : '#856404'
+          }">
+        Limite Disponível: {{ limiteAtual | currency:'BRL':'symbol':'1.2-2' }}
+      </div>
+    </div>
+
+    <div *ngIf="erro" class="alert alert-danger mt-3">{{ erro }}</div>
+  </div>
+</div>

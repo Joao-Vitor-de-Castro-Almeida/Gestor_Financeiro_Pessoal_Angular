@@ -1,0 +1,131 @@
+<div class="container py-4">
+
+  <div class="card shadow-lg border-0 rounded-4 mb-4">
+    <div class="card-header bg-success text-white text-center rounded-top-4">
+      <h4 class="mb-0">{{ clienteEdit.id ? 'Editar Cliente' : 'Cadastrar Novo Cliente' }}</h4>
+    </div>
+
+    <div class="card-body">
+      <div *ngIf="erro" class="alert alert-danger text-center">{{ erro }}</div>
+      <div *ngIf="carregando" class="text-center text-muted mb-3">Carregando clientes...</div>
+
+      <form (ngSubmit)="salvar()" #form="ngForm" class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Nome</label>
+          <input
+            type="text"
+            class="form-control rounded-pill shadow-sm"
+            [(ngModel)]="clienteEdit.nome"
+            name="nome"
+            placeholder="Digite o nome completo"
+            required
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">CPF</label>
+          <input
+            type="text"
+            class="form-control rounded-pill shadow-sm"
+            [(ngModel)]="clienteEdit.cpf"
+            name="cpf"
+            placeholder="000.000.000-00"
+            required
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">E-mail</label>
+          <input
+            type="email"
+            class="form-control rounded-pill shadow-sm"
+            [(ngModel)]="clienteEdit.email"
+            name="email"
+            placeholder="exemplo@email.com"
+            required
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Senha</label>
+          <input
+            type="password"
+            class="form-control rounded-pill shadow-sm"
+            [(ngModel)]="clienteEdit.password"
+            name="password"
+            placeholder="Digite uma senha segura"
+            required
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Telefone</label>
+          <input
+            type="text"
+            class="form-control rounded-pill shadow-sm"
+            [(ngModel)]="clienteEdit.telefone"
+            name="telefone"
+            placeholder="(00) 00000-0000"
+            required
+          />
+        </div>
+
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-success w-100 rounded-pill shadow">
+            {{ clienteEdit.id ? 'Atualizar' : 'Salvar' }}
+          </button>
+        </div>
+
+        <div class="col-md-3">
+          <button type="button" class="btn btn-secondary w-100 rounded-pill shadow" (click)="novo()">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow-lg border-0 rounded-4">
+    <div class="card-header bg-light border-bottom text-center">
+      <h4 class="mb-0 text-success">Lista de Clientes</h4>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-success">
+            <tr>
+              <th class="text-center">ID</th>
+              <th>Nome</th>
+              <th>CPF</th>
+              <th>Email</th>
+              <th>Telefone</th>
+              <th class="text-center">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of clientes">
+              <td class="text-center">{{ c.id }}</td>
+              <td>{{ c.nome }}</td>
+              <td>{{ c.cpf }}</td>
+              <td>{{ c.email }}</td>
+              <td>{{ c.telefone }}</td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-outline-primary rounded-pill me-2 shadow-sm" (click)="editar(c)">
+                  <i class="bi bi-pencil-square"></i> Editar
+                </button>
+                <button class="btn btn-sm btn-outline-danger rounded-pill shadow-sm" (click)="excluir(c.id!)">
+                  <i class="bi bi-trash"></i> Excluir
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="clientes.length === 0" class="text-center text-muted py-4">
+          Nenhum cliente cadastrado ainda.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

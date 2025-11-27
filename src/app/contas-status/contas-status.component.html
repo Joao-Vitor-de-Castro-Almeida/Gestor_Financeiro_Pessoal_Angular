@@ -1,0 +1,99 @@
+<div class="container mt-4">
+
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="contaSelect" class="form-label fw-bold">Filtrar por Conta:</label>
+      <select id="contaSelect" class="form-select" [(ngModel)]="selectedContaId" (change)="onContaChange()">
+        <option [ngValue]="undefined">Todas as Contas</option>
+        <option *ngFor="let conta of contas" [ngValue]="conta.id">
+          {{ conta.numero }} - {{ conta.descricao }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label for="dataVencimentoFiltro" class="form-label fw-bold">Filtrar por Data de Vencimento:</label>
+      <input id="dataVencimentoFiltro" type="date" class="form-control"
+             [(ngModel)]="dataVencimentoFiltro"
+             (change)="filtrarPorData()">
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Contas Pendentes</h5>
+      <i class="bi bi-hourglass-split fs-5"></i>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Descrição</th>
+            <th>Parcela</th>
+            <th>Data Vencimento</th>
+            <th>Valor</th>
+            <th>Situação</th>
+            <th>Tipo</th>
+            <th class="text-center">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let lanc of pendentes">
+            <td>{{ lanc.descricao }}</td>
+            <td>{{ lanc.parcela }}</td>
+            <td>{{ lanc.dataVenci | date:'dd/MM/yyyy' }}</td>
+            <td>{{ lanc.valorDocumento | currency:'BRL':'symbol':'1.2-2' }}</td>
+            <td><span class="badge bg-warning text-dark">{{ lanc.situacao }}</span></td>
+            <td>{{ lanc.tipoLancamento }}</td>
+            <td class="text-center">
+              <button class="btn btn-success btn-sm px-3" (click)="baixarLancamento(lanc)">
+                <i class="bi bi-check-circle me-1"></i> Baixar
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="pendentes.length === 0">
+            <td colspan="7" class="text-center text-muted py-3">Nenhuma conta pendente.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Contas Pagas</h5>
+      <i class="bi bi-cash-coin fs-5"></i>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Descrição</th>
+            <th>Parcela</th>
+            <th>Data Vencimento</th>
+            <th>Data Baixa</th>
+            <th>Valor</th>
+            <th>Situação</th>
+            <th>Tipo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let lanc of pagas">
+            <td>{{ lanc.descricao }}</td>
+            <td>{{ lanc.parcela }}</td>
+            <td>{{ lanc.dataVenci | date:'dd/MM/yyyy' }}</td>
+            <td>{{ lanc.dataBaixa | date:'dd/MM/yyyy' }}</td>
+            <td>{{ lanc.valorDocumento | currency:'BRL':'symbol':'1.2-2' }}</td>
+            <td><span class="badge bg-success">{{ lanc.situacao }}</span></td>
+            <td>{{ lanc.tipoLancamento }}</td>
+          </tr>
+          <tr *ngIf="pagas.length === 0">
+            <td colspan="7" class="text-center text-muted py-3">Nenhuma conta paga.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="erro" class="alert alert-danger mt-3">{{ erro }}</div>
+</div>

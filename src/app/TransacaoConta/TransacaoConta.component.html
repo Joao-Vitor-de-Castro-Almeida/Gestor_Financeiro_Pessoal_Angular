@@ -1,0 +1,28 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">💰 Transações de Conta</h2>
+
+  <div class="card shadow-sm mb-4 p-3">
+    <label for="contaSelect" class="form-label fw-semibold">Selecione a Conta:</label>
+    <select id="contaSelect" class="form-select mb-3" [(ngModel)]="selectedConta">
+      <option [ngValue]="undefined" disabled selected>-- Escolha uma conta --</option>
+      <option *ngFor="let conta of contas" [ngValue]="conta">
+        {{ conta.numero }} - {{ conta.titular }} ({{ conta.banco }})
+      </option>
+    </select>
+
+    <input type="number" class="form-control mb-3" [(ngModel)]="valor" placeholder="Digite o valor">
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-success w-50" (click)="depositar()" [disabled]="!selectedConta || valor <= 0">Depositar</button>
+      <button class="btn btn-danger w-50" (click)="sacar()" [disabled]="!selectedConta || valor <= 0">Sacar</button>
+    </div>
+
+    <div *ngIf="mensagem" class="alert alert-success mt-3">{{ mensagem }}</div>
+    <div *ngIf="erro" class="alert alert-danger mt-3">{{ erro }}</div>
+
+    <div *ngIf="selectedConta" class="mt-3">
+      <p>Saldo Atual: {{ selectedConta.saldo | currency:'BRL':'symbol':'1.2-2' }}</p>
+      <p>Limite: {{ selectedConta.limite | currency:'BRL':'symbol':'1.2-2' }}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="container py-5">
+  <div class="card shadow-lg border-0 rounded-4 mx-auto" style="max-width: 400px;">
+    <div class="card-header bg-success text-white rounded-top-4">
+      <h4 class="mb-0 text-center">Login</h4>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="row g-3">
+
+        <div class="col-12">
+          <label class="form-label fw-semibold">Usuário</label>
+          <input type="text" class="form-control rounded-pill shadow-sm" formControlName="username" placeholder="email ou usuário">
+        </div>
+
+        <div class="col-12">
+          <label class="form-label fw-semibold">Senha</label>
+          <input type="password" class="form-control rounded-pill shadow-sm" formControlName="password" placeholder="senha">
+        </div>
+
+        <div class="col-12 mt-3">
+          <button type="submit" [disabled]="loading || form.invalid" class="btn btn-success w-100 rounded-pill shadow">
+            {{ loading ? 'Entrando...' : 'Entrar' }}
+          </button>
+        </div>
+
+      </form>
+
+      <div *ngIf="error" class="alert alert-danger mt-3">{{ error }}</div>
+
+      <div class="status mt-3 text-center" *ngIf="isLogged">
+        <small>Você já está logado.</small>
+        <button type="button" class="btn btn-secondary rounded-pill ms-2" (click)="logout()">Sair</button>
+      </div>
+    </div>
+  </div>
+</div>
